@@ -19,7 +19,7 @@ python train.py \
     --num_workers 8 \
     --rand_seed 123 \
     --gpu_id 3 \
-    --model_name 'graphs4mer' \
+    --model_name 'dg_mamba' \
     --graph_learn_metric "self_attention" \
     --dropout 0.4 \
     --g_conv 'gine' \

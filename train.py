@@ -78,7 +78,7 @@ class PLModel(pl.LightningModule):
         elif args.dataset == "seed":
             args.max_seq_len *= args.sampling_freq
         args.max_seq_len = int(args.max_seq_len)
-        if args.model_name.lower() == "graphs4mer":
+        if args.model_name.lower() == "dg_mamba":
             self.model = GraphS4mer(
                 input_dim=args.input_dim,
                 num_nodes=args.num_nodes,
@@ -212,7 +212,7 @@ class PLModel(pl.LightningModule):
 
         logits, y, cls_loss, reg_loss, file_names, _, _, _ = self._shared_step(batch)
 
-        if ("graphs4mer" in self.args.model_name):
+        if ("dg_mamba" in self.args.model_name):
             loss = cls_loss + reg_loss
         else:
             loss = cls_loss
@@ -231,7 +231,7 @@ class PLModel(pl.LightningModule):
 
         log_dict = {}
 
-        if ("graphs4mer" in self.args.model_name):
+        if ("dg_mamba" in self.args.model_name):
             reg_loss = torch.mean(
                 torch.stack([output["reg_loss"] for output in outputs])
             )
@@ -264,7 +264,7 @@ class PLModel(pl.LightningModule):
         else:
             raise NotImplementedError
 
-        if ("graphs4mer" in self.args.model_name):
+        if ("dg_mamba" in self.args.model_name):
             loss = cls_loss + reg_loss
             log_dict["{}train/reg_loss".format(self.log_prefix)] = reg_loss.item()
         else:
@@ -301,7 +301,7 @@ class PLModel(pl.LightningModule):
 
         log_dict = {}
 
-        if ("graphs4mer" in self.args.model_name):
+        if ("dg_mamba" in self.args.model_name):
             reg_loss = torch.mean(
                 torch.stack([output["reg_loss"] for output in outputs])
             )
@@ -334,7 +334,7 @@ class PLModel(pl.LightningModule):
         else:
             raise NotImplementedError
 
-        if ("graphs4mer" in self.args.model_name):
+        if ("dg_mamba" in self.args.model_name):
             loss = cls_loss + reg_loss
             log_dict["{}val/reg_loss".format(self.log_prefix)] = reg_loss.item()
         else:
@@ -503,7 +503,7 @@ class PLModel(pl.LightningModule):
         features = []
         reg_loss = None
         # print(batch.x.shape)
-        if ("graphs4mer" in self.args.model_name):
+        if ("dg_mamba" in self.args.model_name):
             if self.args.save_attn_weights:
                 logits, reg_loss_dict, raw_attn_weight, adj_mat_learned, features = self.model(
                     batch,
@@ -669,7 +669,7 @@ def main(args):
     # )
     for uid in range(1, 100):
         subdir = "train" if args.do_train else "test"
-        if args.model_name=="graphs4mer":
+        if args.model_name=="dg_mamba":
             save_dir = os.path.join(args.save_dir, subdir, "{}-{}-{}-{}-{:02d}".format(args.dataset, args.temporal_model,args.g_conv,args.preprocess, uid))
         else: 
             save_dir = os.path.join(args.save_dir, subdir, "{}-{}-{}-{:02d}".format(args.dataset, args.model_name,args.preprocess, uid))

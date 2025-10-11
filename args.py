@@ -10,7 +10,7 @@ def str2bool(string):
 
 def get_args():
     parser = argparse.ArgumentParser(
-        "Train GraphS4mer on multivariate signals."
+        "Train model on multivariate signals."
     )
 
     # General args
@@ -125,10 +125,10 @@ def get_args():
     parser.add_argument(
         "--model_name",
         type=str,
-        default="graphs4mer",
+        default="dg_mamba",
         choices=(
             "dcrnn",
-            "graphs4mer",
+            "dg_mamba",
             "lstm",
             "s6",
             "cnnlstm",
